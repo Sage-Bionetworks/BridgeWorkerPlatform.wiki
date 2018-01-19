@@ -16,6 +16,12 @@ In order to run workers on the worker platform, those individual workers will al
 
 * TODO
 
+# Updating Individual Workers Locally
+
+In the worker project you want to update, run `mvn install`. This will build and publish your changes to your local Maven repository. Now, your Worker Platform should automatically pick up the update. If the Worker Platform is already running, you'll need to restart the Worker Platform to pick up the update.
+
+Note: Before you submit for code review, you should bump the Worker's version number in Maven. This way, the Maven builds don't conflict.
+
 # Running the Worker Platform
 
 In the root of the BridgeWorkerPlatform project, simply run `mvn spring-boot:run`.
