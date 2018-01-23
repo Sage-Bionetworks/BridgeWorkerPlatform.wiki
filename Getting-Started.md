@@ -14,7 +14,9 @@ Note: You can share the same Synapse account between the Exporter and the Worker
 
 In order to run workers on the worker platform, those individual workers will also need to be configured. For more information, see the respective guides at:
 
-* TODO
+* https://github.com/Sage-Bionetworks/Bridge-FitBit-Worker/wiki/Getting-Started
+* https://github.com/Sage-Bionetworks/Bridge-Reporter/wiki/Getting-Started
+* https://github.com/Sage-Bionetworks/BridgeUserDataDownloadService/wiki/Getting-Started
 
 # Updating Individual Workers Locally
 
