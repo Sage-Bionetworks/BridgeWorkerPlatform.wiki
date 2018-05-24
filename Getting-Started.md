@@ -17,6 +17,9 @@ In order to run workers on the worker platform, those individual workers will al
 * https://github.com/Sage-Bionetworks/Bridge-FitBit-Worker/wiki/Getting-Started
 * https://github.com/Sage-Bionetworks/Bridge-Reporter/wiki/Getting-Started
 * https://github.com/Sage-Bionetworks/BridgeUserDataDownloadService/wiki/Getting-Started
+* https://github.com/DwayneJengSage/BridgeActivityNotificationWorker/wiki/Getting-Started
+
+Note that we are currently working on consolidating all of the sub-projects into one mega-project (this one). See https://sagebionetworks.jira.com/browse/BRIDGE-2164
 
 # Updating Individual Workers Locally
 
