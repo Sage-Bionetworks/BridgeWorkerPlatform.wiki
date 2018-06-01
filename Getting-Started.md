@@ -1,3 +1,5 @@
+NOTE: Some of the information on this wiki page assumes that https://github.com/Sage-Bionetworks/BridgeWorkerPlatform/pull/47 has been merged.
+
 This guide assumes you have git, Java, and an IDE set up, and that you have already set up [Bridge Server](https://github.com/Sage-Bionetworks/BridgePF/wiki/bootstrap). This guide also assumes you know how to set up Bridge accounts and that you know how to use AWS.
 
 # Configuration and Credentials
@@ -10,6 +12,14 @@ Most of the Worker Platform's configuration is the same as the Exporter's config
 
 Note: You can share the same Synapse account between the Exporter and the Worker Platform.
 
+You'll also need to add the following configuration:
+
+    local.synapse.map.table = local-UserName-SynapseTables
+
+local.synapse.map.table should match the DDB prefix defined in your [BridgeExporter config](https://github.com/Sage-Bionetworks/Bridge-Exporter/wiki/Bootstrapping-Guide#configuration-files) plus the standard SynapseTables table name. For example, if your username is DwayneJeng, then your Bridge Exporter DDB prefix is most likely local-DwayneJeng-, so local.synapse.map.table should be set to "local-DwayneJeng-SynapseTables".
+
+You may also optionally override local.userdata.bucket if you want to isolate your UDD bucket from other dev environments.
+
 # Configuring Individual Workers
 
 In order to run workers on the worker platform, those individual workers will also need to be configured. For more information, see the respective guides at:
@@ -18,14 +28,6 @@ In order to run workers on the worker platform, those individual workers will al
 * [Notification Worker](Notification-Worker)
 * [Reporter](Reporter)
 * [User Data Download Service](User-Data-Download-Service)
-
-Note that we are currently working on consolidating all of the sub-projects into one mega-project (this one). See https://sagebionetworks.jira.com/browse/BRIDGE-2164
-
-# Updating Individual Workers Locally
-
-In the worker project you want to update, run `mvn install`. This will build and publish your changes to your local Maven repository. Now, your Worker Platform should automatically pick up the update. If the Worker Platform is already running, you'll need to restart the Worker Platform to pick up the update.
-
-Note: Before you submit for code review, you should bump the Worker's version number in Maven. This way, the Maven builds don't conflict.
 
 # Running the Worker Platform
 
