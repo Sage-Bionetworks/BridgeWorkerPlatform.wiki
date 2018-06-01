@@ -14,10 +14,10 @@ Note: You can share the same Synapse account between the Exporter and the Worker
 
 In order to run workers on the worker platform, those individual workers will also need to be configured. For more information, see the respective guides at:
 
-* [FitBit Worker]
-* [Notification Worker]
-* [Reporter]
-* [User Data Download Service]
+* [FitBit Worker](FitBit-Worker)
+* [Notification Worker](Notification-Worker)
+* [Reporter](Reporter)
+* [User Data Download Service](User-Data-Download-Service)
 
 Note that we are currently working on consolidating all of the sub-projects into one mega-project (this one). See https://sagebionetworks.jira.com/browse/BRIDGE-2164
 
