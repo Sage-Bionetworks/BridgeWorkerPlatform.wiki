@@ -1,20 +1,5 @@
 This guide assumes you are familiar with Bridge and Synapse, and that you have already followed or are concurrently following the [BridgeWorkerPlatform Getting Started guide](https://github.com/Sage-Bionetworks/BridgeWorkerPlatform/wiki/Getting-Started).
 
-# Configuration
-
-In your home directory, create a file called `BridgeReporter.conf`. This file should look like
-
-    bridge.env=local
-    bridge.user=your-username-here
-
-    bridge.worker.study=your-worker-account-here
-    bridge.worker.email=your-worker-account-here
-    bridge.worker.password=your-worker-account-here
-
-bridge.env and bridge.user should match those in your BridgeWorkerPlatform.conf. The Bridge Worker account credentials can be different if you desire, but there's no reason not to share the same worker account.
-
-NOTE: These configs are entirely redundant with BridgeWorkerPlatform configs. See https://sagebionetworks.jira.com/browse/BRIDGE-2087
-
 # Testing the Reporter
 
 1. Ensure the Bridge Server (and its dependencies such as Redis and MySQL) and the Worker Platform are both running.
