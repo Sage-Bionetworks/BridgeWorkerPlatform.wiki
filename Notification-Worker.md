@@ -74,25 +74,7 @@ Note that in the schedule, you need to pre-pend activity event IDs (other than "
 
 ## Worker
 
-The NotificationConfig table needs the following attributes:
-
-* **studyId** (String) The study ID you are configuring for study burst notifications. Example: "sage-mpower-2"
-* **burstDurationDays** (Number) The length of each study burst in days. This is the number of days the study burst is active, not the full cycle between each burst. Example: 14
-* **burstStartEventIdSet** (String Set) Set of activity event IDs that mark the start of each study burst. Example: ["enrollment", "custom:activityBurst2Start", "custom:activityBurst3Start", "custom:activityBurst4Start", "custom:activityBurst5Start", "custom:activityBurst6Start", "custom:activityBurst7Start", "custom:activityBurst8Start", "custom:activityBurst9Start"] Note that you need to pre-end activity event IDs (other than "enrollment") with "custom:". For example, the activity event ID is "activityBurst2Start", but the schedule references it as "custom:activityBurst2Start".
-* **burstTaskId** (String) The task ID that represents completing today's activity burst. Example: "study-burst-task"
-* **earlyLateCutoffDays** (Number) Number of days to determine when the cutoff is for "early burst" vs "late burst" messages. Example: 5
-* **excludedDataGroupSet** (String Set) Data group that contains users that should not receive notifications, whether it's because they're unsubscribed or because they're in a different segment of the engagement study or otherwise. Example: ["notification_unsubscribed"]
-* **missedCumulativeActivitiesMessagesByDataGroup** (String Map) Messages to send for users who miss cumulative activity days within a single study burst, keyed by data group. Example: {"notification_group_A":"We need you! Contribute to the mPower study today."}
-* **missedEarlyActivitiesMessagesByDataGroup** (String Map) Messages to send to users who miss consecutive activity days early in the study burst, keyed by data group. Example: {"notification_group_A":"Don't forget your mPower burst has started! Use the daily activities to focus on your health."}
-* **missedLaterActivitiesMessagesByDataGroup** (String Map) Messages to send to users who miss consecutive days late in the study burst, keyed by data group. Example: {"notification_group_A":"You are doing great! Don’t forget to complete your daily check-in."}
-* **notificationBlackoutDaysFromStart** (Number) Number of days at the start of the study burst where we should not consider sending notifications. Example: 3
-* **notificationBlackoutDaysFromEnd** (Number) Number of days at the end of the study burst where we should not consider sending notifications. Example: 3
-* **numActivitiesToCompleteBurst** (Number) Number of activity days that the user needs to complete to complete the study burst. After this, we do not message the user for this burst. Example: 10
-* **numMissedConsecutiveDaysToNotify** (Number) Number of consecutive days the user misses before we send them a notification. This includes the day we send the notification. Example: 3
-* **numMissedDaysToNotify** (Number) Number of cumulative days within a single study burst that the user misses before we send them a notification. This includes the day we send the notification. Example: 4
-* **preburstMessagesByDataGroup** (String Map) Messages we send to each user the day before the study burst begins, keyed by data group. This doesn't count against the notification limit. Example: {"notification_group_A", "A new study burst begins tomorrow!}
-* **requiredDataGroupsOneOfSet** (String Set) Set of data groups the user must be a member of to receive notifications. The user only needs to be a member of one of these data groups. Example: ["notification_group_A"]
-* **requiredSubpopulationGuidSet** (String Set) Set of subpopulations that the user needs to be a part of and consented to in order to receive notifications. This is useful if notifications is a separate consent. Otherwise, this is most likely just the study ID (default subpopulation). Example: "sage-mpower-2"
+The NotificationConfig table needs to be filled in. See https://sagebionetworks.jira.com/wiki/spaces/BRIDGE/pages/505184257/Notification+Configuration
 
 # Testing the Notifications Worker
 
