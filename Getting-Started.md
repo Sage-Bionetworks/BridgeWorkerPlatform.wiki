@@ -15,6 +15,7 @@ Note: You can share the same Synapse account between the Exporter and the Worker
 You'll also need to add the following configuration:
 
     local.synapse.map.table = local-UserName-SynapseTables
+    local.synapse.meta.table = local-UserName-SynapseMetaTables
 
 local.synapse.map.table should match the DDB prefix defined in your [BridgeExporter config](https://github.com/Sage-Bionetworks/Bridge-Exporter/wiki/Bootstrapping-Guide#configuration-files) plus the standard SynapseTables table name. For example, if your username is DwayneJeng, then your Bridge Exporter DDB prefix is most likely local-DwayneJeng-, so local.synapse.map.table should be set to "local-DwayneJeng-SynapseTables".
 
