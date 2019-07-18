@@ -1,11 +1,5 @@
 This guide assumes you are familiar with Bridge (Server and Exporter) and Synapse, and that you have already followed or are concurrently following the [BridgeWorkerPlatform Getting Started guide](https://github.com/Sage-Bionetworks/BridgeWorkerPlatform/wiki/Getting-Started).
 
-# Bootstrap DynamoDB Tables
-
-You'll need to create a DynamoDB table called local-(username)-SynapseSurveyTables. The username should match the bridge.user in your BridgeUserDataDownloadService.conf file. For example, if your username is DwayneJeng, the DynamoDB table should be called local-DwayneJeng-SynapseSurveyTables.
-
-This table should have the hash key studyId (string). Don't worry about rows or other columns. User Data Download automatically handles an empty table.
-
 # Testing UDD
 
 1. Ensure the Bridge Server (and its dependencies such as Redis and MySQL) and the Worker Platform are both running.
