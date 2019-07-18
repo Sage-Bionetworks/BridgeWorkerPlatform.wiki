@@ -8,7 +8,7 @@ Most of the Worker Platform's configuration is the same as the Exporter's config
 
 * The configuration file for the Worker Platform is BridgeWorkerPlatform.conf. If looks the same as BridgeExporter.conf, except you don't need to include the DDB prefix or attachment bucket.
 * To override your SQS queue, use _local.workerPlatform.request.sqs.queue.url_.
-* You don't need to bootstrap any DynamoDB tables.
+* You don't need to bootstrap any DynamoDB tables. (Note: This isn't true until [this pull request](https://github.com/Sage-Bionetworks/BridgeWorkerPlatform/pull/74) is merged.)
 
 Note: You can share the same Synapse account between the Exporter and the Worker Platform.
 
