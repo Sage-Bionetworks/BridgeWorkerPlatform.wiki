@@ -1,17 +1,5 @@
 This guide assumes you are familiar with Bridge, and that you have already followed or are concurrently following the [BridgeWorkerPlatform Getting Started guide](https://github.com/Sage-Bionetworks/BridgeWorkerPlatform/wiki/Getting-Started).
 
-# Bootstrap DynamoDB Tables
-
-You'll need to create the following DynamoDB tables:
-
-* local-(username)-NotificationConfig w/ hash key studyId (string).
-* local-(username)-NotificationLog w/ hash key userId (string) and range key notificationTime (number).
-* local-(username)-WorkerLog w/ hash key workerId (string) and range key finishTime (number).
-
-The username should match the bridge.user in your BridgeWorkerPlatform.conf file. For example, if your username is DwayneJeng, the DynamoDB table should be called local-DwayneJeng-NotificationConfig (and so forth).
-
-Don't worry about rows or other columns. The worker platform automatically handles an empty table.
-
 # Configuring the Notifications Worker
 
 Before the Notifications Worker can run, both the Bridge Study and the Notification Worker's DDB tables need to be configured. [NotificationTest.java](https://github.com/Sage-Bionetworks/BridgeWorkerIntegrationTests/blob/develop/src/test/java/org/sagebionetworks/bridge/exporter/integration/NotificationTest.java) creates a default setup in the api study. If you go that route, you can skip the next two steps.
