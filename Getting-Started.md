@@ -33,3 +33,11 @@ In order to run workers on the worker platform, those individual workers will al
 # Running the Worker Platform
 
 In the root of the BridgeWorkerPlatform project, simply run `mvn spring-boot:run`.
+
+## Debugging
+
+Run `mvn spring-boot:run -Drun.jvmArguments="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005"`
+
+This will start the Bridge Worker with remote debugging on port 5005 (the default debugging port in most IDEs).
+
+**NOTE:** In Spring Boot v2.0 and above, they changed how to pass jvm args. When we update to Spring Boot v2.0 (or above), we'll need to update this doc as per [Spring Boot documentation](https://docs.spring.io/spring-boot/docs/current/maven-plugin/examples/run-debug.html)
