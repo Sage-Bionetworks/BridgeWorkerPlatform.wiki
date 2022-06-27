@@ -34,9 +34,9 @@ For bridge.worker, you'll need to create a new account and give it the WORKER ro
 
 For workerPlatform.request.sqs.queue.url, this is created by BridgeServer2 bootstrapper. After BridgeServer2 runs for the first time, log into your AWS account and look for the SQS queue named Bridge-WorkerPlatform-Request-local-yourusername.
 
-# Configuring Individual Workers
+# Configuring Additional Workers
 
-In order to run workers on the worker platform, those individual workers will also need to be configured. For more information, see the respective guides at:
+You won't need to configure these unless you're specifically working on these workers.
 
 * [FitBit Worker](FitBit-Worker)
 * [Notification Worker](Notification-Worker)
