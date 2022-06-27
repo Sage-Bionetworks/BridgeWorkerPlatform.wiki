@@ -4,24 +4,35 @@ NOTE: Some of the information on this wiki page assumes that https://github.com/
 
 This guide assumes you have git, Java, and an IDE set up, and that you have already set up [Bridge Server](https://github.com/Sage-Bionetworks/BridgePF/wiki/bootstrap). This guide also assumes you know how to set up Bridge accounts and that you know how to use AWS.
 
-# Configuration and Credentials
+## Configuration
 
-Most of the Worker Platform's configuration is the same as the Exporter's configuration. For the most part, you can follow the same steps as https://github.com/Sage-Bionetworks/Bridge-Exporter/wiki/Bootstrapping-Guide with the following differences:
+1. First, follow the bootstrapping instructions for BridgeServer2, and ensure that you are able to run it locally.
+2. Create a file in your home directory called `bridge-sdk.properties`. It should look like:
 
-* The configuration file for the Worker Platform is BridgeWorkerPlatform.conf. If looks the same as BridgeExporter.conf, except you don't need to include the DDB prefix or attachment bucket.
-* To override your SQS queue, use _local.workerPlatform.request.sqs.queue.url_.
-* You don't need to bootstrap any DynamoDB tables. (Note: This isn't true until [this pull request](https://github.com/Sage-Bionetworks/BridgeWorkerPlatform/pull/74) is merged.)
+        env = local
+        app.identifier = api
 
-Note: You can share the same Synapse account between the Exporter and the Worker Platform.
+3. Create another file in your home directory called `BridgeWorkerPlatform.conf`. It should look like:
 
-You'll also need to add the following configuration:
+        bridge.env=local
+        bridge.user=
+        
+        bridge.worker.appId=api
+        bridge.worker.email=
+        bridge.worker.password=
+        
+        local.workerPlatform.request.sqs.queue.url=
+        
+        synapse.user = 
+        synapse.access.token = 
+        synapse.principal.id=
+        
+        local.health.data.bucket.raw = org-sagebridge-rawhealthdata-local-yourusername
+        local.upload.bucket = org-sagebridge-upload-local-yourusername
 
-    local.synapse.map.table = local-UserName-SynapseTables
-    local.synapse.meta.table = local-UserName-SynapseMetaTables
+For bridge.worker, you'll need to create a new account and give it the WORKER role. See https://github.com/Sage-Bionetworks/BridgeServer2/wiki/Creating-Accounts
 
-local.synapse.map.table should match the DDB prefix defined in your [BridgeExporter config](https://github.com/Sage-Bionetworks/Bridge-Exporter/wiki/Bootstrapping-Guide#configuration-files) plus the standard SynapseTables table name. For example, if your username is DwayneJeng, then your Bridge Exporter DDB prefix is most likely local-DwayneJeng-, so local.synapse.map.table should be set to "local-DwayneJeng-SynapseTables".
-
-You may also optionally override local.userdata.bucket if you want to isolate your UDD bucket from other dev environments.
+For workerPlatform.request.sqs.queue.url, this is created by BridgeServer2 bootstrapper. After BridgeServer2 runs for the first time, log into your AWS account and look for the SQS queue named Bridge-WorkerPlatform-Request-local-yourusername.
 
 # Configuring Individual Workers
 
