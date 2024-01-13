@@ -4,6 +4,10 @@ NOTE: Some of the information on this wiki page assumes that https://github.com/
 
 This guide assumes you have git, Java, and an IDE set up, and that you have already set up [Bridge Server](https://github.com/Sage-Bionetworks/BridgePF/wiki/bootstrap). This guide also assumes you know how to set up Bridge accounts and that you know how to use AWS.
 
+_**IMPORTANT:**_ When you first load this project in IntelliJ, it will ask you if you want to auto-configure Kotlin. Do not click yes. If you click yes, you will get very weird compilation errors in your IDE.
+
+If you're having issues with Kotlin code or with strange compilation errors in general, check your project root for files that end with *.iml. If those exist, delete those and restart IntelliJ.
+
 ## Configuration
 
 1. First, follow the bootstrapping instructions for BridgeServer2, and ensure that you are able to run it locally.
